@@ -1,0 +1,43 @@
+session_name: invoice
+windows:
+- layout: 0e96,230x66,0,0[230x33,0,0{115x33,0,0,16,114x33,116,0,24},230x32,0,34{115x32,0,34,23,114x32,116,34,25}]
+  options:
+    automatic-rename: false
+  panes:
+  - shell_command:
+    - cd ~/Documents/10codebase/demo/invoice-production
+    - zsh
+  - shell_command:
+    - cd ~/Documents/10codebase/demo/invoice-production/workspace-ld
+    - zsh
+  - shell_command:
+    - cd ~/Downloads/01TempFS
+    - zsh
+  - focus: 'true'
+    shell_command:
+    - cd ~/Documents/60share/ld/invoice
+    - zsh
+  window_name: workdir
+- focus: 'true'
+  layout: 8649,230x66,0,0{115x66,0,0,26,114x66,116,0[114x29,116,0,27,114x36,116,30,28]}
+  options:
+    automatic-rename: false
+  panes:
+  - shell_command:
+    - cd ~/Documents/10codebase/demo/invoice-category
+    - zsh
+  - shell_command:
+    - cd ~/Documents/10codebase/demo/invoice-production
+    - zsh
+  - focus: 'true'
+    shell_command:
+    - cd ~/Documents/10codebase/demo/invoice-production/workspace-pre-production
+    - zsh
+  window_name: dev
+- layout: 63e0,230x66,0,0,30
+  options: {}
+  panes:
+  - focus: 'true'
+    shell_command: zsh
+  start_directory: ~/Documents/60share/ld/invoice/unused-invoice
+  window_name: unused-invoice

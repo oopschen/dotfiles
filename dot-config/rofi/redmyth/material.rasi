@@ -1,0 +1,247 @@
+/**
+ * material.rasi — 以「待选列表」为视觉焦点的 rofi 主题 (drun / window)
+ * 需要 rofi >= 1.7,并运行 picom(真透明 + 背景模糊)
+ *
+ * 设计思路:
+ *   · 搜索栏极简:无底色、仅一条细线,文字偏暗,退到背景里
+ *   · 模式切换变成搜索栏右端的小号文字标签
+ *   · 列表项做成「卡片」:大图标 + 大字号,选中项整块填充 + 粗竖条
+ *
+ * 用法:
+ *   rofi -show drun   -theme ~/.config/rofi/material.rasi
+ *   rofi -show window -theme ~/.config/rofi/material.rasi
+ *   Ctrl+Tab(或 Shift+←/→)切换 APPS / WINDOWS
+ *
+ * 颜色在 colors.rasi 里改;尺寸/行数/列数在下面的「布局变量」里改。
+ */
+
+@import "colors.rasi"
+
+/* ---------- 功能配置 ---------- */
+configuration {
+    modes:                  "drun,window";
+    /* 基础字体:缺哪个会自动回退;末尾数字是字号 */
+    font:                   "JetBrainsMono Nerd Font, JetBrains Mono, Noto Sans CJK SC 14";
+    show-icons:             true;
+    /* icon-theme:          "Papirus"; */
+    display-drun:           "APPS";
+    display-window:         "WINDOWS";
+    drun-display-format:    "{name}";
+    window-format:          "{c} · {t}";
+
+    /* 鼠标悬停即选中,单击启动 */
+    hover-select:           true;
+    me-select-entry:        "";
+    me-accept-entry:        "MousePrimary";
+}
+
+/* ---------- 布局变量(按需调整) ---------- */
+* {
+    window-width:   1040px;   /* 单列时建议 620px */
+    list-lines:     6;        /* 每列显示的行数 */
+    list-columns:   2;        /* 1 = 单列(窗口标题长时推荐),2 = 双列 */
+    icon-size:      56px;
+
+    radius-xl:      18px;     /* 窗口 */
+    radius-m:       10px;     /* 列表卡片 / 消息 */
+
+    background-color:   transparent;
+    text-color:         @on-surface;
+    margin:             0;
+    padding:            0;
+    spacing:            0;
+}
+
+/* ---------- 窗口:左下角 ---------- */
+window {
+    transparency:       "real";
+    location:           southwest;
+    anchor:             southwest;
+    x-offset:           24px;     /* 距左边缘 */
+    y-offset:           -24px;    /* 距底边缘(负数 = 向上);有底栏就加大 */
+    width:              @window-width;
+    background-color:   @surface;
+    border:             2px;
+    border-color:       @outline;
+    border-radius:      @radius-xl;
+}
+
+mainbox {
+    padding:    20px 22px 22px 22px;
+    spacing:    18px;
+    children:   [ inputbar, message, listview ];
+}
+
+/* ---------- 极简搜索栏(退到背景) ---------- */
+inputbar {
+    padding:            0 4px 12px 4px;
+    spacing:            12px;
+    background-color:   transparent;
+    border:             0 0 1px 0;
+    border-color:       @outline;
+    children:           [ textbox-chevron, entry, counter, mode-switcher ];
+}
+
+textbox-chevron {
+    expand:         false;
+    str:            "❯";
+    vertical-align: 0.5;
+    text-color:     @primary;
+}
+
+entry {
+    padding:            4px 0;
+    vertical-align:     0.5;
+    placeholder:        "type to search…";
+    placeholder-color:  @on-surface-variant;
+    text-color:         @on-surface;
+    cursor-color:       @primary;
+    cursor:             text;
+}
+
+/* 计数 3 / 214 */
+counter {
+    orientation:    horizontal;
+    expand:         false;
+    spacing:        4px;
+    children:       [ num-filtered-rows, textbox-num-sep, num-rows ];
+}
+
+num-filtered-rows,
+num-rows,
+textbox-num-sep {
+    expand:         false;
+    vertical-align: 0.5;
+    font:           "JetBrainsMono Nerd Font, JetBrains Mono, Noto Sans CJK SC 11";
+    text-color:     @on-surface-variant;
+}
+
+textbox-num-sep {
+    str:            "/";
+}
+
+/* 模式切换:小号文字标签,选中项带下划线 */
+mode-switcher {
+    expand:     false;
+    spacing:    6px;
+}
+
+button {
+    expand:             false;
+    font:               "JetBrainsMono Nerd Font, JetBrains Mono, Noto Sans CJK SC 11";
+    padding:            4px 10px;
+    border:             0 0 2px 0;
+    border-color:       transparent;
+    background-color:   transparent;
+    text-color:         @on-surface-variant;
+    horizontal-align:   0.5;
+    cursor:             pointer;
+}
+
+button selected {
+    border-color:       @primary;
+    background-color:   transparent;
+    text-color:         @primary;
+}
+
+/* ---------- 提示消息 ---------- */
+message {
+    padding:            14px 20px;
+    background-color:   @error-container;
+    border-radius:      @radius-m;
+}
+
+textbox {
+    text-color:         @on-error-container;
+    background-color:   transparent;
+}
+
+/* ---------- 列表(视觉焦点) ---------- */
+listview {
+    lines:          @list-lines;
+    columns:        @list-columns;
+    fixed-height:   true;
+    dynamic:        true;
+    cycle:          true;
+    spacing:        8px;
+    layout:         vertical;
+    scrollbar:      true;
+}
+
+scrollbar {
+    width:              6px;
+    handle-width:       6px;
+    handle-color:       @primary;
+    background-color:   @surface-container-high;
+    border-radius:      3px;
+    margin:             0 0 0 12px;
+}
+
+/* 每一项是一张卡片:大图标 + 大字 */
+element {
+    padding:            14px 20px;
+    spacing:            20px;
+    border:             0 0 0 6px;
+    border-color:       transparent;
+    border-radius:      @radius-m;
+    background-color:   @surface-container-high;
+    cursor:             pointer;
+    children:           [ element-icon, element-text ];
+}
+
+element-icon {
+    size:               @icon-size;
+    vertical-align:     0.5;
+    background-color:   transparent;
+    cursor:             inherit;
+}
+
+element-text {
+    font:               "JetBrainsMono Nerd Font, JetBrains Mono, Noto Sans CJK SC 18";
+    vertical-align:     0.5;
+    background-color:   transparent;
+    text-color:         inherit;
+    /* 想要彩色匹配高亮可改成: highlight: bold #FF0000; */
+    highlight:          bold underline;
+    cursor:             inherit;
+}
+
+/* normal */
+element normal.normal,
+element alternate.normal {
+    background-color:   @surface-container-high;
+    text-color:         @on-surface;
+}
+
+/* active(例如当前聚焦的窗口) */
+element normal.active,
+element alternate.active {
+    background-color:   @surface-container-high;
+    text-color:         @primary;
+}
+
+/* urgent */
+element normal.urgent,
+element alternate.urgent {
+    background-color:   @surface-container-high;
+    text-color:         @error;
+}
+
+/* selected:整块填充 + 粗竖条 */
+element selected.normal {
+    background-color:   @secondary-container;
+    border-color:       @primary;
+    text-color:         @on-secondary-container;
+}
+
+element selected.active {
+    background-color:   @secondary-container;
+    border-color:       @primary;
+    text-color:         @on-secondary-container;
+}
+
+element selected.urgent {
+    background-color:   @error-container;
+    border-color:       @error;
+    text-color:         @on-error-container;
+}

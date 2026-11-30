@@ -6,21 +6,10 @@ configuration {
     drun-use-desktop-cache: true;
     max-history-size: 128;
 }
-@theme "fullscreen-preview"
+
+@theme "./redmyth/material.rasi"
 
 entry {
-    placeholder: "输入搜索内容";
+    placeholder: "输入...";
     placeholder-color: white;
 }
-listview {
-    columns:       6;
-}
-
-element-icon {
-    size: 8em;
-}
-element selected {
-    border-color: rgb(129, 143, 180);
-    background-color: rgb(129, 143, 180);
-}
-

@@ -1,0 +1,162 @@
+/**
+ * colors.rasi — Material 角色命名 + 赛博科技配色(配合 picom 模糊)
+ * ------------------------------------------------------------
+ * 换色:改下面的 * { } 块,或从底部「预设」里复制一整块替换。
+ * 带透明度的颜色用 rgba(r, g, b, 不透明度%) 书写。
+ *
+ *   primary                 霓虹强调色(光标、竖条、标题、滚动条、高亮)
+ *   primary-container       模式切换 chip 选中底色
+ *   secondary-container     列表选中项底色(强调色的淡淡一层)
+ *   surface                 窗口背景 —— 调低不透明度 = 更通透(picom 负责模糊)
+ *   surface-container-high  搜索框背景
+ *   outline                 搜索框 / chip 边框
+ *   outline-variant         窗口外框(发光细线)
+ */
+
+/* ===== 默认:Crimson Black(自选四色) =====
+ *   #000000 黑     → 窗口背景
+ *   #830000 暗红   → 选中项 / chip 底色
+ *   #BC0202 深红   → 边框、描边
+ *   #FF0000 正红   → 主强调色(竖条、光标、标题、滚动条)
+ * 红色是强调色,所以「紧急窗口」改用琥珀色以示区分。
+ */
+* {
+    primary:                 #FF0000;
+    on-primary:              #000000;
+    primary-container:       #830000;
+    on-primary-container:    #FFFFFF;
+
+    secondary-container:     #830000;
+    on-secondary-container:  #FFFFFF;
+
+    surface:                 rgba(0, 0, 0, 97%);
+    surface-container-high:  #1E0707;
+    on-surface:              #FFF0F0;
+    on-surface-variant:      #D9A0A0;
+
+    outline:                 #BC0202;
+    outline-variant:         #FF0000;
+
+    error:                   #FFB454;
+    error-container:         rgba(255, 180, 84, 18%);
+    on-error-container:      #FFE2B8;
+}
+
+
+/* ================= 预设(复制整块替换上面的 * { } 即可) =================
+
+// ---- Ocean Blue(#1B365D #005A9C #60C1E5 #A0E0EF) ----
+* {
+    primary:                 #60C1E5;
+    on-primary:              #0B2540;
+    primary-container:       #005A9C;
+    on-primary-container:    #A0E0EF;
+    secondary-container:     rgba(0, 90, 156, 60%);
+    on-secondary-container:  #EAF9FD;
+    surface:                 rgba(27, 54, 93, 85%);
+    surface-container-high:  rgba(160, 224, 239, 9%);
+    on-surface:              #E3F4FA;
+    on-surface-variant:      #A0E0EF;
+    outline:                 rgba(96, 193, 229, 40%);
+    outline-variant:         rgba(96, 193, 229, 55%);
+    error:                   #FF8A80;
+    error-container:         rgba(255, 107, 129, 22%);
+    on-error-container:      #FFD9DE;
+}
+
+// ---- Cyber Cyan ----
+* {
+    primary:                 #4DE1FF;
+    on-primary:              #00363F;
+    primary-container:       rgba(77, 225, 255, 22%);
+    on-primary-container:    #BDF4FF;
+    secondary-container:     rgba(77, 225, 255, 14%);
+    on-secondary-container:  #E6FAFF;
+    surface:                 rgba(8, 13, 22, 80%);
+    surface-container-high:  rgba(255, 255, 255, 7%);
+    on-surface:              #DCE8F0;
+    on-surface-variant:      #8FA6B5;
+    outline:                 rgba(77, 225, 255, 35%);
+    outline-variant:         rgba(77, 225, 255, 45%);
+    error:                   #FF6B81;
+    error-container:         rgba(255, 107, 129, 18%);
+    on-error-container:      #FFD9DE;
+}
+
+// ---- Matrix Green ----
+* {
+    primary:                 #5CFF9D;
+    on-primary:              #00391B;
+    primary-container:       rgba(92, 255, 157, 22%);
+    on-primary-container:    #C6FFDD;
+    secondary-container:     rgba(92, 255, 157, 14%);
+    on-secondary-container:  #E3FFEE;
+    surface:                 rgba(6, 14, 10, 80%);
+    surface-container-high:  rgba(255, 255, 255, 7%);
+    on-surface:              #D9EBE0;
+    on-surface-variant:      #8DAA98;
+    outline:                 rgba(92, 255, 157, 35%);
+    outline-variant:         rgba(92, 255, 157, 45%);
+    error:                   #FF6B81;
+    error-container:         rgba(255, 107, 129, 18%);
+    on-error-container:      #FFD9DE;
+}
+
+// ---- Neon Magenta ----
+* {
+    primary:                 #FF5CCB;
+    on-primary:              #5A0045;
+    primary-container:       rgba(255, 92, 203, 22%);
+    on-primary-container:    #FFD6F1;
+    secondary-container:     rgba(255, 92, 203, 14%);
+    on-secondary-container:  #FFEAF8;
+    surface:                 rgba(16, 8, 22, 80%);
+    surface-container-high:  rgba(255, 255, 255, 7%);
+    on-surface:              #EBDDF0;
+    on-surface-variant:      #AE93B5;
+    outline:                 rgba(255, 92, 203, 35%);
+    outline-variant:         rgba(255, 92, 203, 45%);
+    error:                   #FF8A80;
+    error-container:         rgba(255, 138, 128, 18%);
+    on-error-container:      #FFDAD6;
+}
+
+// ---- Amber Terminal ----
+* {
+    primary:                 #FFB454;
+    on-primary:              #452B00;
+    primary-container:       rgba(255, 180, 84, 22%);
+    on-primary-container:    #FFE2B8;
+    secondary-container:     rgba(255, 180, 84, 14%);
+    on-secondary-container:  #FFF1DC;
+    surface:                 rgba(18, 13, 6, 80%);
+    surface-container-high:  rgba(255, 255, 255, 7%);
+    on-surface:              #F0E4D4;
+    on-surface-variant:      #B09A80;
+    outline:                 rgba(255, 180, 84, 35%);
+    outline-variant:         rgba(255, 180, 84, 45%);
+    error:                   #FF6B81;
+    error-container:         rgba(255, 107, 129, 18%);
+    on-error-container:      #FFD9DE;
+}
+
+// ---- Material Purple(不透明,不需要 picom) ----
+* {
+    primary:                 #D0BCFF;
+    on-primary:              #381E72;
+    primary-container:       #4F378B;
+    on-primary-container:    #EADDFF;
+    secondary-container:     #4A4458;
+    on-secondary-container:  #E8DEF8;
+    surface:                 #141218;
+    surface-container-high:  #2B2930;
+    on-surface:              #E6E0E9;
+    on-surface-variant:      #CAC4D0;
+    outline:                 #938F99;
+    outline-variant:         #49454F;
+    error:                   #F2B8B5;
+    error-container:         #8C1D18;
+    on-error-container:      #F9DEDC;
+}
+
+   ===================================================================== */
