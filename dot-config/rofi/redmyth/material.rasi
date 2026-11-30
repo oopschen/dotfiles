@@ -61,8 +61,8 @@ window {
     y-offset:           -24px;    /* 距底边缘(负数 = 向上);有底栏就加大 */
     width:              @window-width;
     background-color:   @surface;
-    border:             2px;
-    border-color:       @outline;
+    border:             4px;
+    border-color:       @outline-variant;
     border-radius:      @radius-xl;
 }
 
@@ -77,8 +77,8 @@ inputbar {
     padding:            0 4px 12px 4px;
     spacing:            12px;
     background-color:   transparent;
-    border:             0 0 1px 0;
-    border-color:       @outline;
+    border:             0 0 3px 0;
+    border-color:       @outline-variant;
     children:           [ textbox-chevron, entry, counter, mode-switcher ];
 }
 
@@ -181,8 +181,8 @@ scrollbar {
 element {
     padding:            14px 20px;
     spacing:            20px;
-    border:             0 0 0 6px;
-    border-color:       transparent;
+    border:             0 0 0 8px;
+    border-color:       @primary-container;
     border-radius:      @radius-m;
     background-color:   @surface-container-high;
     cursor:             pointer;
