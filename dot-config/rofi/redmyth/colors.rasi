@@ -29,7 +29,7 @@
     secondary-container:     #830000;
     on-secondary-container:  #FFFFFF;
 
-    surface:                 rgba(0, 0, 0, 97%);
+    surface:                 rgba(0, 0, 0, 92%);
     surface-container-high:  #1E0707;
     on-surface:              #FFF0F0;
     on-surface-variant:      #D9A0A0;
