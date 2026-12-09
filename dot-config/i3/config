@@ -311,9 +311,7 @@ assign [class="(?i).*remote-viewer.*"] 7
 assign [class="(?i).*remmina.*"] 7
 # w8 empty
 assign [class="(?i)com.alibabainc.dingtalk"] 8
-### dingtalk & weixin popup
-for_window [class="(?i)com.alibabainc.dingtalk" title="(?i).*(?:分享的图片|预览|\.doc|\.docx|\.ppt|\.pptx|\.xls|\.xlsx).*"] \
-                        floating enable
+
 assign [class="(?i)wechat"] 8
 assign [title="(?i)weixin"] 8
 assign [class="(?i)wemeetapp"] 8
